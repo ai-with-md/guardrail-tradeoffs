@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets
+.env
+
+# Data is downloaded by scripts/download_data.py, not committed
+data/
+
+# OS
+.DS_Store
+
+# Website built by scripts/build_site.py
+site/

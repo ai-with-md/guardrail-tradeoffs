@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guardstudy"
+version = "0.1.0"
+description = "Analysis helpers for a study of prompt-injection filters: attacks stopped vs real users blocked"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Meenal Asesh"}]
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "pyarrow>=14",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "nbformat", "nbconvert", "ipykernel"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["guardstudy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
