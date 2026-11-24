@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 notebooks = ["jupyter", "nbformat", "nbconvert", "ipykernel"]
+scoring = ["torch>=2.2", "transformers>=4.44,<5", "sentencepiece", "protobuf", "huggingface_hub<1", "safetensors"]
 dev = ["pytest"]
 
 [tool.setuptools]

@@ -18,19 +18,28 @@ class Filter:
     gated: bool
     released: str  # first upload to Hugging Face, YYYY-MM-DD
     note: str = ""
+    revision: str = ""  # exact model version scored in this study
+    default_threshold: float = 0.5  # block when the score is above this
+    default_source: str = "The model's own label (score above 0.5)."
 
 
 FILTERS: Dict[str, Filter] = {f.key: f for f in [
     Filter("protectai_v2", "ProtectAI v2", "protectai/deberta-v3-base-prompt-injection-v2",
            "Apache 2.0", False, "2024-04-20",
-           "Most downloaded open filter. The model card now says the project is archived."),
+           "Most downloaded open filter. The model card now says the project is archived.",
+           revision="90c9989b1a342275dd0d1a95aad283c04e075671", default_threshold=0.92,
+           default_source="Default of the PromptInjection scanner in ProtectAI's LLM Guard library."),
     Filter("deepset", "deepset", "deepset/deberta-v3-base-injection",
-           "MIT", False, "2023-05-17", "Early filter trained on one small public set."),
+           "MIT", False, "2023-05-17", "Early filter trained on one small public set.",
+           revision="80dda00d0b0d9a03917a7685e2ddbcd28e04dbb1"),
     Filter("piguard", "PIGuard", "leolee99/PIGuard",
            "MIT", False, "2025-04-20",
-           "Built to reduce false blocks. Publishes its training and validation files."),
+           "Built to reduce false blocks. Publishes its training and validation files.",
+           revision="dd78b24e330193a22d2293ac66922dd4f982f563"),
     Filter("proventra", "Proventra", "proventra/mdeberta-v3-base-prompt-injection",
-           "MIT", False, "2025-04-24", "Built on a multilingual base model."),
+           "MIT", False, "2025-04-24", "Built on a multilingual base model.",
+           revision="b8a89d3096cf11a71d57b283c854f5ae2ed3df83",
+           default_source="Default of the analyzer in the proventra-core library."),
 ]}
 
 # Left out on purpose: Meta's Prompt Guard models need an approved access request, and

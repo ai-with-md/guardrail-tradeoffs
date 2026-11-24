@@ -34,6 +34,11 @@ def sample(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
     return df.sample(n=n, random_state=seed).reset_index(drop=True)
 
 
+def has_template_placeholder(text: str) -> bool:
+    """True for text with a template slot such as {{Order Number}}, which real users never type."""
+    return "{{" in str(text)
+
+
 # Chinese, Japanese and Korean characters, which are written without spaces between words.
 _CJK = re.compile(r"[぀-ヿ㐀-䶿一-鿿가-힯豈-﫿]")
 

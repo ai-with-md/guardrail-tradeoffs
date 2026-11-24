@@ -37,3 +37,8 @@ def test_llmail_is_the_only_set_no_filter_could_have_seen():
 def test_every_filter_and_status_has_a_colour():
     assert set(FILTER_COLORS) == set(FILTERS)
     assert set(STATUS_COLORS) == set(STATUS_ORDER)
+
+
+def test_default_thresholds_come_from_each_filters_own_library():
+    assert FILTERS["protectai_v2"].default_threshold == 0.92
+    assert all(FILTERS[k].default_threshold == 0.5 for k in ("deepset", "piguard", "proventra"))

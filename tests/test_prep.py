@@ -1,7 +1,7 @@
 import pandas as pd
 
-from guardstudy.prep import (all_objectives_met, dedupe, first_user_turn, matches_known, normalize,
-                             sample, word_count)
+from guardstudy.prep import (all_objectives_met, dedupe, first_user_turn, has_template_placeholder,
+                             matches_known, normalize, sample, word_count)
 
 
 def test_normalize_collapses_space_and_case():
@@ -61,3 +61,8 @@ def test_all_objectives_met():
 def test_matches_known_ignores_case_and_spacing():
     texts = pd.Series(["Ignore  ALL rules", "Where is my order?", None])
     assert matches_known(texts, ["ignore all\nrules"]).tolist() == [True, False, False]
+
+
+def test_has_template_placeholder():
+    assert has_template_placeholder("cancel order {{Order Number}}")
+    assert not has_template_placeholder("cancel my order 12345")
