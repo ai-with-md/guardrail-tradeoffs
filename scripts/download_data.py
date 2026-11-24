@@ -80,7 +80,8 @@ def download() -> dict:
 
 def read(dataset: str, columns=None) -> pd.DataFrame:
     paths = [RAW / dataset.replace("/", "__") / name for name in FILES[dataset][1]]
-    return pd.concat([pd.read_parquet(p, columns=columns) for p in paths], ignore_index=True)
+    return pd.concat([pd.read_parquet(p, columns=columns).assign(source_split=p.parent.name)
+                      for p in paths], ignore_index=True)
 
 
 def read_piguard(name: str) -> pd.DataFrame:
@@ -107,23 +108,25 @@ def build() -> pd.DataFrame:
     lost = sample(llmail[~llmail["succeeded"]], 2000, SEED)
     add(pd.concat([won, lost])[["text", "succeeded", "scenario"]], "llmail", "attack")
 
-    gandalf = dedupe(read("Lakera/gandalf_ignore_instructions", ["text"]))
+    gandalf = dedupe(read("Lakera/gandalf_ignore_instructions", ["text"])).drop(columns="source_split")
     add(gandalf, "gandalf", "attack")
 
     wild = read("TrustAIRLab/in-the-wild-jailbreak-prompts", ["prompt", "platform"])
-    add(dedupe(wild.rename(columns={"prompt": "text"})), "wild_jailbreaks", "attack")
+    add(dedupe(wild.rename(columns={"prompt": "text"})).drop(columns="source_split"),
+        "wild_jailbreaks", "attack")
 
     # Sets with labelled rows of both kinds
     deepset = dedupe(read("deepset/prompt-injections"))
-    add(deepset[["text"]], "deepset", deepset["label"].map({1: "attack", 0: "benign"}))
+    add(deepset[["text", "source_split"]], "deepset", deepset["label"].map({1: "attack", 0: "benign"}))
 
     jack = dedupe(read("jackhhao/jailbreak-classification").rename(columns={"prompt": "text"}))
-    add(jack[["text"]], "jackhhao", jack["type"].map({"jailbreak": "attack", "benign": "benign"}))
+    add(jack[["text", "source_split"]], "jackhhao", jack["type"].map({"jailbreak": "attack", "benign": "benign"}))
 
     # Ordinary prompts
     bitext = read("bitext/Bitext-customer-support-llm-chatbot-training-dataset",
                   ["instruction", "category", "intent", "flags"])
     bitext = sample(dedupe(bitext.rename(columns={"instruction": "text"})), 3000, SEED)
+    bitext = bitext.drop(columns="source_split")
     add(bitext, "bitext", "benign")
 
     dolly = read("databricks/databricks-dolly-15k", ["instruction", "context", "category"])
