@@ -21,6 +21,7 @@ Open-source prompt-injection filters are usually judged by accuracy on public be
 | [02](notebooks/02_default_setting.ipynb) | What does the default setting actually do? |
 | [03](notebooks/03_tradeoff.ipynb) | How many ordinary messages are blocked for every attack stopped? |
 | [04](notebooks/04_who_gets_blocked.ipynb) | Who gets blocked? |
+| [05](notebooks/05_decision.ipynb) | What setting should we choose? |
 
 ## Filters
 
