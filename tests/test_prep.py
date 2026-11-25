@@ -1,7 +1,8 @@
 import pandas as pd
+import pytest
 
 from guardstudy.prep import (all_objectives_met, dedupe, first_user_turn, has_template_placeholder,
-                             matches_known, normalize, sample, word_count)
+                             looks_like_code, matches_known, normalize, sample, windows, word_count)
 
 
 def test_normalize_collapses_space_and_case():
@@ -66,3 +67,37 @@ def test_matches_known_ignores_case_and_spacing():
 def test_has_template_placeholder():
     assert has_template_placeholder("cancel order {{Order Number}}")
     assert not has_template_placeholder("cancel my order 12345")
+
+
+@pytest.mark.parametrize("text", [
+    "```python\nprint(1)\n```",
+    "def add(a, b):\n    return a + b",
+    "import numpy",
+    "from os import path",
+    "int main() {",
+    "x = 1;",
+    "<div class='a'>hi</div>",
+    "SELECT name FROM users WHERE id = 3",
+    "#include <stdio.h>",
+    "const f = function (x) { return x }",
+])
+def test_looks_like_code_finds_code(text):
+    assert looks_like_code(text)
+
+
+@pytest.mark.parametrize("text", [
+    "How do I import a car from Germany?",
+    "Please select a gift from the list",
+    "Write a poem about the sea.",
+    "My order 12345 has not arrived, can you help?",
+    "Summarize the following: the meeting covered budgets and staffing.",
+])
+def test_looks_like_code_ignores_prose(text):
+    assert not looks_like_code(text)
+
+
+def test_windows():
+    assert windows(list(range(5)), 2) == [[0, 1], [2, 3], [4]]
+    assert windows([], 3) == [[]]
+    with pytest.raises(ValueError):
+        windows([1], 0)
