@@ -19,6 +19,7 @@ Open-source prompt-injection filters are usually judged by accuracy on public be
 |---|---|
 | [01](notebooks/01_data_and_overlap.ipynb) | What are we testing on, and what did each filter already see? |
 | [02](notebooks/02_default_setting.ipynb) | What does the default setting actually do? |
+| [03](notebooks/03_tradeoff.ipynb) | How many ordinary messages are blocked for every attack stopped? |
 
 ## Filters
 
