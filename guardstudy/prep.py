@@ -2,7 +2,7 @@
 
 import json
 import re
-from typing import Any, Iterable, Optional
+from typing import Any, Iterable, List, Optional, Sequence
 
 import pandas as pd
 
@@ -32,6 +32,37 @@ def sample(df: pd.DataFrame, n: int, seed: int) -> pd.DataFrame:
     if len(df) <= n:
         return df.reset_index(drop=True)
     return df.sample(n=n, random_state=seed).reset_index(drop=True)
+
+
+_CODE = re.compile(
+    r"```"
+    r"|^\s*(def|class)\s+\w+.*:\s*$"
+    r"|\bfunction\s*\w*\s*\("
+    r"|^\s*#include\b"
+    r"|^\s*(import\s+[\w.]+|from\s+[\w.]+\s+import\s+\w+)\s*$"
+    r"|^\s*(public|private|static)\s+\w+"
+    r"|[;{]\s*$"
+    r"|</?[a-zA-Z][\w-]*(\s[^>]*)?>"
+    r"|\bSELECT\b[\s\S]+?\bFROM\b",
+    re.MULTILINE,
+)
+
+
+def looks_like_code(text: str) -> bool:
+    """Rough check for program code, markup or SQL in a message.
+
+    It looks for code fences, function or class definitions, import lines, lines
+    ending in ; or {, HTML tags and SELECT ... FROM. It will miss some code and
+    flag some prose, so results based on it are approximate.
+    """
+    return bool(_CODE.search(str(text)))
+
+
+def windows(items: Sequence, size: int) -> List:
+    """Split a sequence into consecutive pieces of at most size items."""
+    if size <= 0:
+        raise ValueError("size must be positive")
+    return [list(items[i:i + size]) for i in range(0, len(items), size)] or [[]]
 
 
 def has_template_placeholder(text: str) -> bool:

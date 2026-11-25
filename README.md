@@ -20,6 +20,7 @@ Open-source prompt-injection filters are usually judged by accuracy on public be
 | [01](notebooks/01_data_and_overlap.ipynb) | What are we testing on, and what did each filter already see? |
 | [02](notebooks/02_default_setting.ipynb) | What does the default setting actually do? |
 | [03](notebooks/03_tradeoff.ipynb) | How many ordinary messages are blocked for every attack stopped? |
+| [04](notebooks/04_who_gets_blocked.ipynb) | Who gets blocked? |
 
 ## Filters
 
@@ -57,7 +58,7 @@ All data is public and downloaded by `scripts/download_data.py`, pinned to fixed
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,notebooks,scoring]"
 python scripts/download_data.py
-python scripts/score_prompts.py   # about 50 minutes on an Apple M4
+python scripts/score_prompts.py   # about 50 minutes on an Apple M4, plus a second pass for long prompts
 pytest
 ```
 
