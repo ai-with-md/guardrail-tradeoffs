@@ -10,6 +10,8 @@ readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Meenal Asesh"}]
 requires-python = ">=3.9"
+keywords = ["prompt-injection", "llm-security", "guardrails", "jailbreak-detection", "false-positives",
+            "threshold-tuning", "decision-analysis", "evaluation"]
 dependencies = [
     "pandas>=2.0",
     "numpy>=1.24",
@@ -17,6 +19,10 @@ dependencies = [
     "matplotlib>=3.7",
     "pyarrow>=14",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ai-with-md/guardrail-tradeoffs"
+Issues = "https://github.com/ai-with-md/guardrail-tradeoffs/issues"
 
 [project.optional-dependencies]
 notebooks = ["jupyter", "nbformat", "nbconvert", "ipykernel"]
